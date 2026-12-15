@@ -1537,7 +1537,7 @@ var I18N = {
   zh: {
     logoTitle: "✨ K-Beauty 首尔美妆日预约",
     navBooking: "在线预约",
-    navStores: "合作门店详情",
+    navStores: "登记门店详情",
     navReviews: "顾客评价 · 活动",
     shareBtn: "复制预约链接",
     themeBtn: "界面主题",
@@ -1559,7 +1559,7 @@ var I18N = {
     step4Title: "确认空位后到店·支付尾款",
     step4Desc: "确认有位后按指引支付定金，到店当天将尾款直接支付给门店即可。",
     pkgTitle: "热门组合套餐",
-    pkgSub: "点击即可填入预约表单，各门店详细信息也可在【合作门店详情】标签页中查看。",
+    pkgSub: "点击即可填入预约表单，各门店详细信息也可在【登记门店详情】标签页中查看。",
     formTitle: "在线预约申请表",
     q1Title: "① 您希望在首尔哪个商圈体验？",
     nextTo2: "下一步：选择项目及同行人",
@@ -1607,7 +1607,7 @@ var I18N = {
     faq2A: "因为同行人数、门店排队及路程时间会影响后续衔接，您只需选定首个开始时间，运营团队与门店会根据实际空位为您顺畅安排。",
     faq3Q: "定金和尾款如何支付？",
     faq3A: "本网页不进行在线支付。核对项目定金（美发 ₩10,000、拍摄 ₩10,000、化妆 ₩15,000、个人色彩 ₩15,000）后，在确认有位时按指引支付定金，尾款于到店当天直接支付给门店。",
-    storesHeroTitle: "合作门店详情及价格指南",
+    storesHeroTitle: "登记门店详情及价格指南",
     storesHeroDesc: "查看各项目与商圈特色、营业时间、参考价格、沟通方式及定金标准，并可直接选定门店填入预约表。",
     filterAll: "全部项目",
     catColor: "个人色彩",
@@ -1672,7 +1672,7 @@ var I18N = {
     shareBtn: "Copy Link",
     themeBtn: "Theme",
     heroTitle: "One-Day Seoul K-Beauty Makeover & Photo Shoot Booking",
-    heroDesc: "No Korean phone number required. Simply choose your first start time—our team and partner studios will coordinate the rest of your schedule.",
+    heroDesc: "No Korean phone number required. Simply choose your first start time—our team and listed studios will coordinate the rest of your schedule.",
     badgeKst: "🕒 Korea Standard Time (한국시간 / 韩国时间 KST)",
     badgeDeposit: "💳 Itemized Deposit Info Only · Pay Balance at Studio",
     badgeWechat: "💬 Availability Confirmed via WeChat / Live Chat within 1 hr",
@@ -1855,128 +1855,7 @@ var DUR = {
   photo:  {min:90,  txt:"약 1~1.5시간", deposit:10000, priceRef:"₩50,000 ~ ₩90,000"}
 };
 
-var stores = [
-  {
-    n:"JUNO HAIR 강남점", c:"hair", area:"강남",
-    addr:"서울 강남구 강남대로 422 (강남역 11번 출구 도보 3분)",
-    hours:"10:00 - 20:30 (연중무휴)",
-    priceRange:"₩55,000 ~ ₩90,000 (스타일링/드라이 기준)",
-    langSupport:"기본 영어 및 번역 앱 소통 가능 (원하는 스타일 사진 사전 전달 가능)",
-    styleTag:["얼굴형 맞춤 앞머리","볼륨 스타일링","자연스러운 웨이브"],
-    desc:"강남역 인근 대형 헤어살롱으로 촬영이나 외출 전 깔끔한 드라이·세팅 스타일링을 받기에 적합합니다.",
-    notice:"염색·펌 등 장시간 시술은 별도 문의가 필요하며, 원데이 코스는 세팅·스타일링 위주로 안내됩니다."
-  },
-  {
-    n:"박승철헤어스투디오 명동점", c:"hair", area:"명동",
-    addr:"서울 중구 명동8나길 18 (명동역 6번 출구 도보 2분)",
-    hours:"10:00 - 20:00",
-    priceRange:"₩45,000 ~ ₩75,000 (스타일링/컷·드라이)",
-    langSupport:"간단한 중국어 응대 일부 가능 및 번역기 활용 소통",
-    styleTag:["명동 중심가","빠른 이동 동선","데일리 스타일링"],
-    desc:"명동 상권 중심에 있어 주변 메이크업 샵이나 스튜디오와 당일 동선을 묶기 수월합니다.",
-    notice:"주말 오후 시간대는 대기 변수가 있을 수 있어 오전 시간대 시작을 권장합니다."
-  },
-  {
-    n:"RiAn HAIR 홍대점", c:"hair", area:"홍대",
-    addr:"서울 마포구 양화로 160 (홍대입구역 8번 출구 도보 1분)",
-    hours:"10:30 - 21:00",
-    priceRange:"₩45,000 ~ ₩80,000 (스타일링/드라이)",
-    langSupport:"참고 이미지 기반 소통 가능",
-    styleTag:["홍대입구역 1분","트렌디한 스타일","잔머리·앞머리 연출"],
-    desc:"홍대입구역과 가까워 접근성이 좋고 캐주얼·트렌디한 스타일링 요청이 많은 매장입니다.",
-    notice:"건물 내 층 위치를 예약 확인 안내와 함께 전달해 드립니다."
-  },
-  {
-    n:"HIRR 청담 메이크업룸", c:"makeup", area:"강남",
-    addr:"서울 강남구 도산대로 456 (청담동 일대)",
-    hours:"09:00 - 19:00",
-    priceRange:"₩130,000 ~ ₩220,000 (디자이너/원장급 상이)",
-    langSupport:"사전 요청 메모 전달 및 번역 앱 소통 지원",
-    styleTag:["청담 샵 감성","맑은 피부 표현","섬세한 아이 메이크업"],
-    desc:"피부 표현과 이목구비 밸런스를 살린 메이크업을 진행하며, 기념 촬영이나 특별한 날에 많이 찾습니다.",
-    notice:"인기 시간대는 조기 마감될 수 있으므로 여유 있게 신청하시는 것을 권장합니다."
-  },
-  {
-    n:"LUNA 메이크업 스튜디오 (홍대)", c:"makeup", area:"홍대",
-    addr:"서울 마포구 홍익로 15 (홍대 메인 상권)",
-    hours:"10:00 - 19:30",
-    priceRange:"₩75,000 ~ ₩110,000 (데일리/촬영 메이크업)",
-    langSupport:"메이크업 시안 카드 및 번역 소통 지원",
-    styleTag:["합리적 가격대","1:1 진행","화사한 색조 연출"],
-    desc:"홍대 상권에서 부담 없이 이용하기 좋은 메이크업 샵으로, 원하는 톤과 포인트 강도를 상의해 진행합니다.",
-    notice:"기초 보습만 바른 상태로 방문하시면 메이크업 밀착에 유리합니다."
-  },
-  {
-    n:"MUSE 명동 메이크업룸", c:"makeup", area:"명동",
-    addr:"서울 중구 명동길 35 (을지로입구역 도보 4분)",
-    hours:"09:30 - 19:30",
-    priceRange:"₩80,000 ~ ₩120,000 (증명사진/방문 메이크업)",
-    langSupport:"사전 요청사항 정리 전달 및 번역 소통 가능",
-    styleTag:["촬영용 메이크업","명동 도보 이동","깔끔한 톤 보정"],
-    desc:"증명사진·프로필 촬영과 여행 일정에 맞춘 깔끔하고 자연스러운 메이크업을 제공합니다.",
-    notice:"추가 헤어 세팅이나 인조속눈썹 옵션은 현장 상담에 따라 달라질 수 있습니다."
-  },
-  {
-    n:"시현하다 성수 플래그십", c:"photo", area:"성수",
-    addr:"서울 성동구 연무장길 33 (성수역 4번 출구 도보 5분)",
-    hours:"10:00 - 19:30 (휴무일·잔여석은 일정 확인 후 안내)",
-    priceRange:"₩65,000 ~ ₩95,000 (1:1 현장 보정 포함)",
-    langSupport:"안내 카드 및 번역 소통 지원",
-    styleTag:["컬러 배경 포트레이트","1:1 현장 리터칭","성수동 코스"],
-    desc:"분위기와 착장에 어울리는 배경 컬러를 제안하고 현장에서 1:1로 보정을 진행하는 스튜디오입니다.",
-    notice:"성수 지점 마감 시 인근 홍대·강남권 스튜디오 대안을 함께 안내해 드릴 수 있습니다."
-  },
-  {
-    n:"타임온미 스튜디오 홍대점", c:"photo", area:"홍대",
-    addr:"서울 마포구 와우산로 94 (홍대 중심)",
-    hours:"10:00 - 20:00",
-    priceRange:"₩55,000 ~ ₩85,000 (증명/프로필 사진)",
-    langSupport:"표정·자세 가이드 및 번역 소통 가능",
-    styleTag:["증명·여권·이력서","기본 의상 대여 가능","신속한 결과물 전달"],
-    desc:"증명사진부터 반신 프로필까지 폭넓게 촬영하며, 촬영 후 보정 과정을 거쳐 결과물을 전달합니다.",
-    notice:"목선이 드러나는 상의나 단정한 옷차림을 준비하시면 촬영이 수월합니다."
-  },
-  {
-    n:"포크스튜디오 이대점", c:"photo", area:"이대",
-    addr:"서울 서대문구 이화여대길 52 (이대역 2번 출구 도보 3분)",
-    hours:"10:00 - 19:00",
-    priceRange:"₩50,000 ~ ₩75,000 (개인/우정 촬영)",
-    langSupport:"기본 소통 및 번역 안내 지원",
-    styleTag:["우정·동행 촬영","자연스러운 색감","실속형 가격"],
-    desc:"혼자 찍는 증명사진뿐 아니라 친구·동행자와 함께 남기는 촬영 문의도 많은 스튜디오입니다.",
-    notice:"2인 이상 촬영 시 의상 톤을 맞추면 사진 완성도가 높아집니다."
-  },
-  {
-    n:"이웃사진관 종로점", c:"photo", area:"종로",
-    addr:"서울 종로구 종로 64 (종각역 도보 3분)",
-    hours:"10:00 - 19:00",
-    priceRange:"₩55,000 ~ ₩80,000 (클래식·필름 톤)",
-    langSupport:"기본 응대 및 번역 지원",
-    styleTag:["종로·광화문 인접","차분한 색감","단정한 프로필"],
-    desc:"종로·광화문·명동 일대 동선과 연계하기 좋은 스튜디오로 차분하고 단정한 느낌을 선호할 때 적합합니다.",
-    notice:"명동에서 택시나 대중교통으로 약 10~15분 내외 거리입니다."
-  },
-  {
-    n:"TONE LAB 퍼스널컬러 (명동)", c:"color", area:"명동",
-    addr:"서울 중구 퇴계로 123 (명동역 도보 3분)",
-    hours:"10:00 - 19:00",
-    priceRange:"₩90,000 ~ ₩130,000 (진단 및 컬러 가이드)",
-    langSupport:"컬러 차트 및 번역 자료 활용 소통",
-    styleTag:["톤 진단","립·블러셔 컬러 추천","일정 첫 코스 추천"],
-    desc:"어울리는 컬러 톤을 진단하고 메이크업 색조나 스타일링 방향을 잡는 데 도움을 주는 프로그램입니다.",
-    notice:"진단 정확도를 위해 가급적 화장기 없는 상태로 방문해 주세요."
-  },
-  {
-    n:"PALETTE 컬러랩 홍대점", c:"color", area:"홍대",
-    addr:"서울 마포구 와우산로29길 14 (연남동 인근)",
-    hours:"10:30 - 19:30",
-    priceRange:"₩85,000 ~ ₩120,000 (개인/동행 진단)",
-    langSupport:"컬러 가이드 및 번역 소통 가능",
-    styleTag:["연남·홍대 인접","1:1 및 소그룹 가능","컬러 매칭 가이드"],
-    desc:"홍대·연남동 근처에서 퍼스널컬러를 확인한 뒤 주변 카페나 쇼핑 코스로 이어가기 좋습니다.",
-    notice:"컬러렌즈 착용 여부는 진단 진행 전 안내에 따라 조정해 주세요."
-  }
-];
+var stores = [{"n": "순시키헤어 홍대 본점", "c": "hair", "area": "홍대", "addr": "서울 마포구 와우산로21길 29, 4~5층", "hours": "10:00~19:00", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "준오헤어 홍대1호점", "c": "hair", "area": "홍대", "addr": "서울 마포구 홍익로 17, 3층", "hours": "10:00~21:00", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "호수도산", "c": "hair", "area": "강남", "addr": "서울 강남구 도산대로50길 13, 4층", "hours": "07:30~18:00", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "샵꽁뜨 합정점", "c": "hair", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "차홍룸 공덕점", "c": "hair", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "라비헤어 홍대본점", "c": "hair", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "오보테 청담", "c": "hair", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "순수 청담본점", "c": "hair", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "히르 청담", "c": "hair", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "준오헤어 가든도산점", "c": "hair", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "순시키헤어 성수점", "c": "hair", "area": "성수", "addr": "서울 성동구 연무장3길 17, 4층", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "헤어더뷰 홍대점", "c": "hair", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "마센느 홍대본점", "c": "hair", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "어바웃9 홍대입구 본점", "c": "hair", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "CHOP헤어 강남직영점", "c": "hair", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "CHOP헤어 성수점", "c": "hair", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "준오헤어 강남1호점", "c": "hair", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "준오헤어 강남2호점", "c": "hair", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "키리지 도산점", "c": "hair", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "정샘물 인스피레이션 본점", "c": "makeup", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "이경민포레 청담본점", "c": "makeup", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "김청경 헤어페이스", "c": "makeup", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "애브뉴준오 청담", "c": "makeup", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "모니카뷰티", "c": "makeup", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "메이크업포엘", "c": "makeup", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "알루", "c": "makeup", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "히엘", "c": "makeup", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "마레룸", "c": "makeup", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "한지메이크업", "c": "makeup", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "비비엔느메이크업", "c": "makeup", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "오늘메이크업", "c": "makeup", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "미유 메이크업 홍대점", "c": "makeup", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "제니하우스", "c": "makeup", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "꼼나나 청담", "c": "makeup", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "위위아뜰리에", "c": "makeup", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "강남역에뜬별스튜디오", "c": "photo", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "변화 스튜디오", "c": "photo", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "스튜디오애플", "c": "photo", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "비비드로우", "c": "photo", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "비비드스튜디오 삼성점", "c": "photo", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "지스튜디오", "c": "photo", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "스튜디오 로이클라우드", "c": "photo", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "시현하다 성수 플래그십", "c": "photo", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "우리동네사진관 신촌점", "c": "photo", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "시현하다 홍대 스페이스", "c": "photo", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "홍대 우리동네사진관", "c": "photo", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "시현하다 강남 오리지널", "c": "photo", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "옥토비스튜디오", "c": "photo", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "공간네일 강남본점", "c": "color", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "미미에덴", "c": "color", "area": "마포", "addr": "서울 마포구 독막로3길 24-6", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "유니스텔라", "c": "color", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "제이원네일", "c": "color", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "플로우네일", "c": "color", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "컬러홀릭 명동점", "c": "color", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "컬러홀릭 강남본점", "c": "color", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "이미지호", "c": "color", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "마이컬러랩", "c": "color", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "컬러라이즈 강남점", "c": "color", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "컬러라이즈 명동점", "c": "color", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "보아스 에스테틱", "c": "color", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "OU Nail", "c": "color", "area": "지역 미확인", "addr": "", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}, {"n": "뷰뷰네일", "c": "color", "area": "관악", "addr": "서울 관악구 봉천로49길 5, 1층", "hours": "", "priceRange": "", "langSupport": "", "styleTag": [], "desc": "", "notice": "", "kbCatalogDraft": true}];
 
 var prods = [
   {n:"뷰티데이 풀코스", pkg:1, hot:1, cats:["color","hair","makeup","photo"], desc:"퍼스널컬러 + 헤어 + 메이크업 + 사진 촬영"},
@@ -1989,28 +1868,7 @@ var prods = [
   {n:"단품: 퍼스널컬러", cats:["color"], desc:"어울리는 컬러 톤 진단 (예약금 ₩15,000)"}
 ];
 
-var DEFAULT_REVIEWS = [
-  {
-    id: 1,
-    author: "홍대산책러",
-    bookingCode: "KB-261015-2041",
-    store: "메이크업 + 사진 촬영",
-    date: "2026-10",
-    stars: 5,
-    text: "첫 시작 시간만 정했는데 메이크업 샵과 사진관 사이 이동 시간과 대기 흐름을 자연스럽게 맞춰줘서 당일에 정신없지 않았어요. 예약금만 먼저 안내받고 잔금은 매장에서 결제하니 마음이 편했습니다.",
-    photos: []
-  },
-  {
-    id: 2,
-    author: "성수기록",
-    bookingCode: "KB-261102-4819",
-    store: "시현하다 성수 플래그십",
-    date: "2026-11",
-    stars: 5,
-    text: "원하는 날짜에 빈자리가 있는지 먼저 확인해 주고 진행돼서 헛걸음할 일이 없었습니다. 동행 친구와 원하는 항목이 달랐는데 따로 선택할 수 있어 좋았어요.",
-    photos: []
-  }
-];
+var DEFAULT_REVIEWS = [];
 
 var $ = function(id){ return document.getElementById(id); };
 var WD = ["일요일","월요일","화요일","수요일","목요일","금요일","토요일"];
@@ -2286,9 +2144,8 @@ function storeWithAddr(c){
   var custom = (st.customStores[c] || "").trim();
   var i = st.chosen[c];
   var s = (i !== undefined && i >= 0 && stores[i]) ? stores[i] : null;
-  if(custom && s) return custom + " (" + s.addr + " / 참고: " + s.n + ")";
-  if(custom) return custom + " (위치·상세는 확인 안내 시 전달)";
-  if(s) return s.n + " — " + s.addr;
+  if(custom) return custom;
+  if(s) return s.n + (s.addr ? " — " + s.addr : "");
   return curLang === "zh" ? "未选择" : (curLang === "en" ? "Not selected" : "미선택");
 }
 
@@ -2352,11 +2209,12 @@ $("prog").onclick = function(e){
 };
 
 function drawRegs(){
+  kbCatalogSync();
   var h = '';
   areas.forEach(function(a){
-    var n = stores.filter(function(s){ return s.area === a; }).length;
+    var n = stores.filter(function(s){ return s.area === a && siteVisible(s); }).length;
     var title = curLang === "zh" ? ("首尔 · " + a) : (curLang === "en" ? ("Seoul · " + a) : ("서울 " + a));
-    var sub = curLang === "zh" ? ("合作门店 " + n + " 家") : (curLang === "en" ? (n + " partner studios") : ("등록 매장 " + n + "곳"));
+    var sub = curLang === "zh" ? ("登记门店 " + n + " 家") : (curLang === "en" ? (n + " listed studios") : ("등록 매장 " + n + "곳"));
     h += '<button type="button" class="sc' + (st.region === a ? ' on' : '') + '" data-r="' + a + '"><b>' + title + '</b><small>' + sub + '</small></button>';
   });
   var anyTitle = curLang === "zh" ? "不限商圈 (运营推荐)" : (curLang === "en" ? "Any Area (Team Pick)" : "지역 무관 (운영팀 추천)");
@@ -2530,17 +2388,18 @@ $("prev").onclick = function(){ view = new Date(view.getFullYear(), view.getMont
 $("next").onclick = function(){ view = new Date(view.getFullYear(), view.getMonth()+1, 1); drawCal(); };
 
 function drawStoreSteps(){
+  kbCatalogSync();
   var h = '', nums = ["①","②","③","④"], cs = allRequiredCats();
   var depLabel = curLang === "zh" ? "1人定金" : (curLang === "en" ? "Deposit/person" : "1인 예약금");
   var detailBtnTxt = curLang === "zh" ? "📖 门店详情" : (curLang === "en" ? "📖 Studio Details" : "📖 매장 상세 보기");
   var fbTxt = curLang === "zh" ? "该商圈暂无对应项目门店，已显示其他商圈门店，也可在下方手动填写店名。" : (curLang === "en" ? "No matching studio in this area; showing other areas or enter custom name below." : "선택하신 지역에 해당 항목 등록 매장이 없어 다른 지역 매장을 함께 표시합니다. 아래에 원하는 매장명을 직접 적어도 됩니다.");
-  var customLabel = curLang === "zh" ? "✍️ 如需指定其他门店，请手动输入店名 (选填)" : (curLang === "en" ? "✍️ Or enter another studio name manually (Optional)" : "✍️ 다른 매장명을 직접 입력하려면 적어주세요 (선택)");
+  var customLabel = curLang === "zh" ? "✍️ 如需指定其他门店，请手动输入店名 (选填)" : (curLang === "en" ? "✍️ Or enter another studio name manually (Optional)" : "✍️ 다른 매장명 직접 입력 (주소 불필요) · 적어주세요 (선택)");
   var customPh = curLang === "zh" ? "例如：输入期望门店名称" : (curLang === "en" ? "e.g. Enter desired studio name" : "예: 원하는 매장명 직접 입력");
 
   cs.forEach(function(c, k){
     var all = [];
     stores.forEach(function(s, i){ if(s.c === c && siteVisible(s)) all.push(i); });
-    var inR = all.filter(function(i){ return st.region === "all" || stores[i].area === st.region; });
+    var inR = all.filter(function(i){ return st.region === "all" || stores[i].area === st.region || stores[i].area === "지역 미확인"; });
     var fb = (inR.length === 0 && st.region !== "all");
     var list = siteSortIdx("select", fb ? all : inR);
 
@@ -2554,8 +2413,8 @@ function drawStoreSteps(){
     h += '<div class="sgrid" style="margin-top:8px">';
     list.forEach(function(i){
       h += '<button type="button" class="sc' + (st.chosen[c] === i ? ' on' : '') + '" data-c="' + c + '" data-i="' + i + '">' +
-        '<b>' + stores[i].n + siteBadgeHtml(stores[i]) + '</b>' + siteIntroHtml(stores[i], false) +
-        '<small>📍 ' + stores[i].area + ' · ' + stores[i].priceRange + '</small>' +
+        '<b>' + esc(stores[i].n) + siteBadgeHtml(stores[i]) + '</b>' + siteIntroHtml(stores[i], false) +
+        '<small>📍 ' + esc(stores[i].area) + ' · ' + esc(stores[i].priceRange) + '</small>' +
         '<small style="color:var(--pri)">' + stores[i].styleTag.join(" · ") + '</small>' +
         '</button>';
     });
@@ -2842,6 +2701,7 @@ var storeFilterCat = "all";
 var storeFilterArea = "all";
 
 function renderStoreDetailPage(){
+  kbCatalogSync();
   var areaBar = $("storeAreaFilter");
   var allAreaLbl = curLang === "zh" ? "全部商圈" : (curLang === "en" ? "All Areas" : "전체 지역");
   var areaPrefix = curLang === "zh" ? "首尔 · " : (curLang === "en" ? "Seoul · " : "서울 ");
@@ -2898,7 +2758,7 @@ function renderStoreDetailPage(){
           '<span class="tag blue">' + areaPrefix + s.area + '</span>' +
           s.styleTag.map(function(t){ return '<span class="tag green">' + t + '</span>'; }).join("") +
           '<h3 style="margin:6px 0 2px;font-size:19px">' + esc(s.n) + siteBadgeHtml(s) + '</h3>' + siteIntroHtml(s, true) +
-          '<small style="color:var(--muted)">📍 ' + esc(s.addr) + '</small>' +
+          '<small style="color:var(--muted)">📍 ' + esc(s.addr || (curLang==="zh"?"地址待确认":curLang==="en"?"Address pending":"주소 확인 중")) + '</small>' +
         '</div>' +
         '<div class="sd-price-box">' +
           '<strong>' + depLbl + ' ₩' + dep.toLocaleString() + '</strong>' +
@@ -3390,7 +3250,7 @@ function relayText(s){
 function contactHtml(i){
   var s = stores[i], ct = STORE_CONTACT[s.n] || {};
   var wx = ct.wx || ("sample_mgr_" + String(i + 1).padStart(2, "0"));
-  return '<div class="uc pri"><h4>' + esc(s.n) + ' <small style="font-weight:400;color:var(--muted)">· ' + kbCat(s.c) + ' · ' + esc(s.addr) + '</small></h4>' +
+  return '<div class="uc pri"><h4>' + esc(s.n) + ' <small style="font-weight:400;color:var(--muted)">· ' + kbCat(s.c) + ' · ' + esc(s.addr || (curLang==="zh"?"地址待确认":curLang==="en"?"Address pending":"주소 확인 중")) + '</small></h4>' +
     '<div class="ct"><div class="qrph">확인 후<br>안내 제공</div><div class="ct-info"><div class="zh">담당 연락처 샘플 코드</div>' +
     '<div class="idrow"><code>' + esc(wx) + '</code><span class="samp">샘플</span>' +
     '<button type="button" class="mini" data-act="copyv" data-v="' + esc(wx) + '">복사</button></div>' +
@@ -4151,6 +4011,18 @@ var SITE_BADGE = {
   "new":     { ko: "🆕 NEW",  zh: "🆕 新店", en: "🆕 NEW" }
 };
 
+var KB_PUBLIC_FALLBACK = [{"name": "순시키헤어 홍대 본점", "service": "헤어", "category": "hair", "area": "홍대", "address": "서울 마포구 와우산로21길 29, 4~5층", "hours": "10:00~19:00", "phone": "02-326-5982", "englishName": "SOONSIKI Hair Flagship", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "준오헤어 홍대1호점", "service": "헤어", "category": "hair", "area": "홍대", "address": "서울 마포구 홍익로 17, 3층", "hours": "10:00~21:00", "phone": "02-332-0605", "englishName": "JUNO HAIR Hongdae 1", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "호수도산", "service": "헤어", "category": "hair", "area": "강남", "address": "서울 강남구 도산대로50길 13, 4층", "hours": "07:30~18:00", "phone": "02-514-9271", "englishName": "HOSU DOSAN", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "샵꽁뜨 합정점", "service": "헤어", "category": "hair", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "차홍룸 공덕점", "service": "헤어", "category": "hair", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "라비헤어 홍대본점", "service": "헤어", "category": "hair", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "오보테 청담", "service": "헤어", "category": "hair", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "순수 청담본점", "service": "헤어", "category": "hair", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "히르 청담", "service": "헤어", "category": "hair", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "준오헤어 가든도산점", "service": "헤어", "category": "hair", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "순시키헤어 성수점", "service": "헤어", "category": "hair", "area": "성수", "address": "서울 성동구 연무장3길 17, 4층", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "헤어더뷰 홍대점", "service": "헤어", "category": "hair", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "마센느 홍대본점", "service": "헤어", "category": "hair", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "어바웃9 홍대입구 본점", "service": "헤어", "category": "hair", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "CHOP헤어 강남직영점", "service": "헤어", "category": "hair", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "CHOP헤어 성수점", "service": "헤어", "category": "hair", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "준오헤어 강남1호점", "service": "헤어", "category": "hair", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "준오헤어 강남2호점", "service": "헤어", "category": "hair", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "키리지 도산점", "service": "헤어", "category": "hair", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "정샘물 인스피레이션 본점", "service": "메이크업", "category": "makeup", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "이경민포레 청담본점", "service": "메이크업", "category": "makeup", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "김청경 헤어페이스", "service": "메이크업", "category": "makeup", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "애브뉴준오 청담", "service": "메이크업", "category": "makeup", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "모니카뷰티", "service": "메이크업", "category": "makeup", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "메이크업포엘", "service": "메이크업", "category": "makeup", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "알루", "service": "메이크업", "category": "makeup", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "히엘", "service": "메이크업", "category": "makeup", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "마레룸", "service": "메이크업", "category": "makeup", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "한지메이크업", "service": "메이크업", "category": "makeup", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "비비엔느메이크업", "service": "메이크업", "category": "makeup", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "오늘메이크업", "service": "메이크업", "category": "makeup", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "미유 메이크업 홍대점", "service": "메이크업", "category": "makeup", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "제니하우스", "service": "메이크업", "category": "makeup", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "꼼나나 청담", "service": "메이크업", "category": "makeup", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "위위아뜰리에", "service": "메이크업", "category": "makeup", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "강남역에뜬별스튜디오", "service": "사진", "category": "photo", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "변화 스튜디오", "service": "사진", "category": "photo", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "스튜디오애플", "service": "사진", "category": "photo", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "비비드로우", "service": "사진", "category": "photo", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "비비드스튜디오 삼성점", "service": "사진", "category": "photo", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "지스튜디오", "service": "사진", "category": "photo", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "스튜디오 로이클라우드", "service": "사진", "category": "photo", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "시현하다 성수 플래그십", "service": "사진", "category": "photo", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "우리동네사진관 신촌점", "service": "사진", "category": "photo", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "시현하다 홍대 스페이스", "service": "사진", "category": "photo", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "홍대 우리동네사진관", "service": "사진", "category": "photo", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "시현하다 강남 오리지널", "service": "사진", "category": "photo", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "옥토비스튜디오", "service": "사진", "category": "photo", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "공간네일 강남본점", "service": "기타", "category": "color", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "미미에덴", "service": "기타", "category": "color", "area": "마포", "address": "서울 마포구 독막로3길 24-6", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "유니스텔라", "service": "기타", "category": "color", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "제이원네일", "service": "기타", "category": "color", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "플로우네일", "service": "기타", "category": "color", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "컬러홀릭 명동점", "service": "기타", "category": "color", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "컬러홀릭 강남본점", "service": "기타", "category": "color", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "이미지호", "service": "기타", "category": "color", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "마이컬러랩", "service": "기타", "category": "color", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "컬러라이즈 강남점", "service": "기타", "category": "color", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "컬러라이즈 명동점", "service": "기타", "category": "color", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "보아스 에스테틱", "service": "기타", "category": "color", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "OU Nail", "service": "기타", "category": "color", "area": "", "address": "", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}, {"name": "뷰뷰네일", "service": "기타", "category": "color", "area": "관악", "address": "서울 관악구 봉천로49길 5, 1층", "hours": "", "phone": "", "englishName": "", "visible": true, "catalogDraft": true, "courses": [], "notice_ko": "매장 정보 확인 후 공개", "notice_zh": "核实门店信息后公开", "notice_en": "Pending verification"}];
+function kbCatalogSync(){
+ areas.length=0; ["홍대","합정","강남","청담","성수","명동","공덕","마포","신촌","관악","지역 미확인"].forEach(function(a){areas.push(a);});
+ var remote=SITE.content&&SITE.content.stores||{};
+ var m={}; KB_PUBLIC_FALLBACK.forEach(function(x){m[x.name]=Object.assign({},x,remote[x.name]||{},{visible:true,catalogDraft:true,category:x.category});}); Object.keys(remote).forEach(function(n){if(!m[n])m[n]=remote[n];});
+ Object.keys(m).forEach(function(n){var v=m[n];if(!v||!v.catalogDraft||v.visible===false||!["hair","makeup","photo","color"].includes(v.category))return;
+ if(stores.some(function(s){return s.n===n;}))return;
+ stores.push({n:n,c:v.category,area:String(v.area||"지역 미확인"),addr:String(v.address||""),hours:String(v.hours||""),priceRange:"",langSupport:"",styleTag:[],desc:"",notice:"",kbCatalogDraft:true});
+ });
+ stores.forEach(function(s){if(!s.kbCatalogDraft)return;var v=m[s.n];if(v){s.addr=String(v.address||s.addr||"");s.area=String(v.area||s.area||"지역 미확인");s.hours=String(v.hours||s.hours||"");}});
+ stores.forEach(function(s){if(siteVisible(s)&&areas.indexOf(s.area)<0)areas.push(s.area);});
+}
 function siteLoadCached(){
   try { var raw = localStorage.getItem("kb_site_cfg"); if(raw) SITE.content = JSON.parse(raw); } catch(e){}
 }
@@ -4164,7 +4036,7 @@ function siteApply(res){
     }
   }
   if(res && res.qr && typeof res.qr === "object"){ SITE.qr = res.qr; changed = true; }
-  if(changed){siteRefreshAll();if(st.step===7)kbStatus();}
+  if(changed){kbCatalogSync();if(st.step===1)drawRegs();siteRefreshAll();if(st.step===7)kbStatus();}
 }
 function siteFetch(){
   if(!KB_SHEET_URL || KB_SHEET_URL.indexOf("http") !== 0) return;
@@ -4192,10 +4064,10 @@ function siteKeyOf(s){
   return "";
 }
 function siteCfg(s){ var k = siteKeyOf(s); return k ? SITE.content.stores[k] : null; }
-function siteVisible(s){ var sc = siteCfg(s); return !(sc && sc.visible === false); }
+function siteVisible(s){ if(KB_PUBLIC_FALLBACK.some(function(x){return x.name===s.n;}))return true; var sc = siteCfg(s); if(s.kbCatalogDraft)return sc ? sc.visible!==false : KB_PUBLIC_FALLBACK.some(function(x){return x.name===s.n;}); return !(sc && sc.visible === false); }
 function siteText(o, field){
   if(!o) return "";
-  var v = (curLang === "zh") ? (o[field + "_zh"] || o[field + "_ko"]) : (o[field + "_ko"] || o[field + "_zh"]);
+  var v = (curLang === "en" && o[field + "_en"]) ? o[field + "_en"] : (curLang === "zh") ? (o[field + "_zh"] || o[field + "_ko"]) : (o[field + "_ko"] || o[field + "_zh"]);
   return String(v || "").trim();
 }
 function siteRank(kind, s){
@@ -4341,6 +4213,7 @@ setInterval(function(){if(st.step===7)kbStatus();},15000);
 
 Object.keys(I18N).forEach(function(l){var v={ko:["선결제 안내","중개 수수료와 필요한 매장 보증금을 확인하세요. 시술비는 매장에서 결제합니다.","약관과 결제 안내를 확인했으며 예약이 아직 확정되지 않았음을 이해합니다.","예약 신청서 제출"],zh:["预付款说明","请确认服务费及必要的门店保证金。服务费用到店支付。","我已阅读条款及付款说明，理解预约尚未确认。","提交预约申请"],en:["Advance payment","Review the service fee and any store deposit. Pay for services at the studio.","I accept the terms and understand the booking is not confirmed.","Submit booking"]}[l];if(v){["depTitle","depSub","agreeText","submitBtn"].forEach(function(k,i){I18N[l][k]=v[i];});}});
 siteLoadCached();
+kbCatalogSync();
 applyLanguage(curLang);
 renderFaqFromSite();
 siteFetch();
