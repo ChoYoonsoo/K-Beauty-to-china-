@@ -1115,9 +1115,9 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
 
           <h3 class="sec" data-i18n="depTitle">💰 항목별 비례 예약금 내역 (본 페이지에서 결제되지 않음)</h3>
           <p class="sub" style="margin-bottom:8px" data-i18n="depSub">매장 스케줄 확보를 위해 선택한 항목 가격 비례로 예약금을 산정합니다(헤어 ₩10,000, 사진 ₩10,000, 메이크업 ₩15,000, 퍼스널컬러 ₩15,000). 웹사이트에서 바로 결제하지 않으며, 빈자리 확인 후 예약금을 안내하고 잔금은 매장에 직접 결제합니다.</p>
-          <div class="sumbox" id="depositSum"></div>
+          <div class="sumbox" id="depositSum"></div><div id="kbPolicyBox" class="policy-box"></div>
 
-          <div class="policy-box">
+          <div class="policy-box" id="kbOldPolicy" style="display:none!important">
             <strong data-i18n="polTitle">📌 예약금 및 일정 변경·취소 기준</strong>
             <ul>
               <li data-i18n="pol1">빈자리 확인 대기 중(예약금 납부 전): 별도 비용 없이 언제든 수정하거나 취소할 수 있습니다.</li>
@@ -1132,7 +1132,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
         </div>
         <div class="btns">
           <button type="button" class="btn ghost" data-go="5" data-i18n="prevBtn">← 이전 단계</button>
-          <button type="button" class="btn" id="submitReqBtn" data-i18n="submitBtn">예약 신청서 제출 (빈자리 확인 대기)</button>
+          <button type="button" class="btn" id="submitReqBtn" disabled data-i18n="submitBtn">예약 신청서 제출 (빈자리 확인 대기)</button>
         </div>
       </div>
 
@@ -1157,9 +1157,9 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
             <button type="button" class="btn" style="padding:7px 14px;font-size:12.5px;margin-top:4px" id="openChatFromDone" data-i18n="openChatNow">채팅방 바로 열기</button>
           </div>
         </div>
-        <div id="storeQrList"></div>
+        <div id="storeQrList" style="display:none!important"></div><div id="kbPaymentBox" class="policy-box"></div>
 
-        <div class="notice confirm" id="confirmNotice">
+        <div class="notice confirm" id="confirmNotice" hidden>
           ⏰ <span data-i18n="doneNextPrefix">다음 단계 안내:</span> <b data-i18n="copyBtn">“📋 위챗 전송용 신청서 복사”</b> 또는 <b>💬 운영자 채팅방</b>을 이용해 주세요. 입력하신 위챗 아이디(<b><span id="doneWechat"></span></b>)로 <b>1시간 이내</b> 연락드립니다.
         </div>
 
@@ -1453,18 +1453,18 @@ var I18N = {
     nameLabel: "대표자 성함 (중문 또는 영문)",
     wechatLabel: "위챗 아이디 (WeChat ID · 1시간 내 연락용)",
     memoLabel: "원하는 스타일 / 동행자 요청 메모",
-    depTitle: "💰 항목별 비례 예약금 내역 (본 페이지에서 결제되지 않음)",
-    depSub: "매장 스케줄 확보를 위해 선택한 항목 가격 비례로 예약금을 산정합니다(헤어 ₩10,000, 사진 ₩10,000, 메이크업 ₩15,000, 퍼스널컬러 ₩15,000). 웹사이트에서 바로 결제하지 않으며, 빈자리 확인 후 예약금을 안내하고 잔금은 매장에 직접 결제합니다.",
+    depTitle: "중개 수수료 및 매장 보증금 / 服务费及门店保证金",
+    depSub: "입금 확인 후 예약 진행, 시술비 현장 결제 / 确认收款后代订，到店支付服务费用",
     polTitle: "📌 예약금 및 일정 변경·취소 기준",
     pol1: "빈자리 확인 대기 중(예약금 납부 전): 별도 비용 없이 언제든 수정하거나 취소할 수 있습니다.",
     pol2: "빈자리 확정 및 예약금 납부 후: 방문 48시간 전 일정·인원 변경은 기본 수수료 없이 조율되며, 방문 24~48시간 전 변경/취소 시 예약금의 50%, 방문 24시간 이내 취소 또는 노쇼(No-Show) 시 예약금이 환불되지 않습니다(100% 차감).",
-    agreeText: "현재 단계가 최종 확정이 아닌 [빈자리 확인 대기 중] 접수임을 이해했으며, 항목별 비례 예약금 안내 및 연락 목적의 정보 입력에 동의합니다.",
-    submitBtn: "예약 신청서 제출 (빈자리 확인 대기)",
-    donePill: "⏳ 현재 상태: 신청 접수 완료 · 빈자리 확인 대기 중 (최종 확정 전)",
-    doneTitle: "✓ 예약 신청서가 생성되었습니다",
+    agreeText: "위 약관과 금액에 동의합니다 / 同意上述条款及金额",
+    submitBtn: "예약 신청 / 提交预约",
+    donePill: "예약 신청 진행 상태 / 预约进度",
+    doneTitle: "예약 신청 / 预约申请",
     doneCodeLabel: "신청 번호",
     opsQrTitle: "운영팀 위챗 QR코드",
-    opsQrSub: "1시간 내 빈자리·일정 안내",
+    opsQrSub: "운영자 연락 / 联系客服",
     chatCardTitle: "운영팀 1:1 실시간 채팅방",
     openChatNow: "1:1 채팅방 바로 열기",
     copyBtn: "📋 위챗 전송용 신청서 복사",
@@ -1583,18 +1583,18 @@ var I18N = {
     nameLabel: "代表人姓名 (中文或英文拼音)",
     wechatLabel: "微信号 (WeChat ID · 用于1小时内联系)",
     memoLabel: "期望风格 / 同行人备注",
-    depTitle: "💰 分项目比例定金明细 (本页面不扣款)",
-    depSub: "为锁定门店档期，按所选项目价格比例计算定金（美发 ₩10,000、拍摄 ₩10,000、化妆 ₩15,000、个人色彩 ₩15,000）。本网站不直接收款，确认空位后按指引支付定金，尾款到店直接支付给门店。",
+    depTitle: "중개 수수료 및 매장 보증금 / 服务费及门店保证金",
+    depSub: "입금 확인 후 예약 진행, 시술비 현장 결제 / 确认收款后代订，到店支付服务费用",
     polTitle: "📌 定金及改期·取消规则",
     pol1: "等待确认空位期间（支付定金前）：可随时免费修改或取消。",
     pol2: "确认空位并支付定金后：到店前48小时修改时间/人数免基础手续费；到店前24~48小时取消或变更扣除定金的50%；到店前24小时内取消或未到店（No-Show）定金不予退还（扣除100%）。",
-    agreeText: "我已了解当前提交仅为【等待确认空位】申请而非最终确认，并同意定金规则及用于联系确认的信息填写。",
-    submitBtn: "提交预约申请表 (等待确认空位)",
-    donePill: "⏳ 当前状态：已提交申请 · 等待确认空位 (最终确认前)",
-    doneTitle: "✓ 预约申请单已生成",
+    agreeText: "위 약관과 금액에 동의합니다 / 同意上述条款及金额",
+    submitBtn: "예약 신청 / 提交预约",
+    donePill: "예약 신청 진행 상태 / 预约进度",
+    doneTitle: "예약 신청 / 预约申请",
     doneCodeLabel: "申请编号",
     opsQrTitle: "运营团队微信二维码",
-    opsQrSub: "1小时内确认空位与行程",
+    opsQrSub: "운영자 연락 / 联系客服",
     chatCardTitle: "运营团队 1对1 在线聊天室",
     openChatNow: "立即打开 1对1 聊天室",
     copyBtn: "📋 复制微信发送用申请单",
@@ -1673,7 +1673,7 @@ var I18N = {
     themeBtn: "Theme",
     heroTitle: "One-Day Seoul K-Beauty Makeover & Photo Shoot Booking",
     heroDesc: "No Korean phone number required. Simply choose your first start time—our team and partner studios will coordinate the rest of your schedule.",
-    badgeKst: "🕒 Korea Standard Time (KST)",
+    badgeKst: "🕒 Korea Standard Time (한국시간 / 韩国时间 KST)",
     badgeDeposit: "💳 Itemized Deposit Info Only · Pay Balance at Studio",
     badgeWechat: "💬 Availability Confirmed via WeChat / Live Chat within 1 hr",
     heroStartBtn: "Start Booking Request",
@@ -1705,7 +1705,7 @@ var I18N = {
     q4Title: "④ Choose or Enter Preferred Studios by Service",
     q4Sub: "Studio sections are generated based on all services chosen by you and your companions.",
     nextTo5: "Next: First Start Time",
-    q5Title: "⑤ Choose Only the Start Time for Your First Service (KST)",
+    q5Title: "⑤ Choose Only the Start Time for Your First Service (한국시간 / 韩国时间 KST)",
     q5Tip: "🕒 No need to split every time slot! Pick just your first start time (or 'Flexible'), and our team will align transfers and studio slots.",
     nextTo6: "Next: Contact & Deposit Summary",
     q6Title: "⑥ Contact Info (WeChat) & Itemized Deposit Review",
@@ -1713,18 +1713,18 @@ var I18N = {
     nameLabel: "Lead Applicant Name (English or Chinese)",
     wechatLabel: "WeChat ID (For confirmation within 1 hour)",
     memoLabel: "Style Preferences / Companion Notes",
-    depTitle: "💰 Proportional Deposit Breakdown (No Payment Charged Here)",
-    depSub: "Deposits are calculated proportionally by service (Hair ₩10,000, Photo ₩10,000, Makeup ₩15,000, Personal Color ₩15,000). No payment is taken here; pay the remaining balance directly at the studio.",
+    depTitle: "중개 수수료 및 매장 보증금 / 服务费及门店保证金",
+    depSub: "입금 확인 후 예약 진행, 시술비 현장 결제 / 确认收款后代订，到店支付服务费用",
     polTitle: "📌 Deposit & Rescheduling / Cancellation Policy",
     pol1: "While Pending Availability Check (before deposit): Modify or cancel anytime at no cost.",
     pol2: "After Confirmation & Deposit: Free schedule/headcount adjustment up to 48h prior; 50% deposit fee within 24–48h; 100% deposit forfeited within 24h or No-Show.",
-    agreeText: "I understand this submission is [Pending Availability Check] (not yet confirmed) and agree to the deposit policy and contact terms.",
-    submitBtn: "Submit Booking Request (Pending Check)",
-    donePill: "⏳ Status: Request Submitted · Pending Availability Check",
-    doneTitle: "✓ Your Booking Request Has Been Created",
+    agreeText: "위 약관과 금액에 동의합니다 / 同意上述条款及金额",
+    submitBtn: "예약 신청 / 提交预约",
+    donePill: "예약 신청 진행 상태 / 预约进度",
+    doneTitle: "예약 신청 / 预约申请",
     doneCodeLabel: "Request ID",
     opsQrTitle: "Operations Team WeChat QR",
-    opsQrSub: "Availability & schedule within 1 hr",
+    opsQrSub: "운영자 연락 / 联系客服",
     chatCardTitle: "Live 1:1 Operator Chat Room",
     openChatNow: "Open 1:1 Chat Now",
     copyBtn: "📋 Copy Request for WeChat",
@@ -1823,7 +1823,7 @@ function applyLanguage(lang){
     if(st.step === 4 && typeof drawStoreSteps === "function") drawStoreSteps();
     if(st.step === 5 && typeof drawTT === "function") drawTT();
     if(st.step === 6 && typeof renderDepositSummary === "function") renderDepositSummary();
-    if(st.step === 7 && typeof sumHtml === "function" && $("doneSum")) $("doneSum").innerHTML = sumHtml();
+    if(st.step === 7 && typeof kbActive === "function" && kbActive() && kbActive().booking) kbRestoreDone(kbActive().booking);
   }
   if(document.getElementById("page-reviews") && document.getElementById("page-reviews").classList.contains("active")){
     renderReviewPage();
@@ -2077,6 +2077,7 @@ function clearErr(){
 
 function encodeStateToHash(){
   try {
+    if(st.step===7){window.history.replaceState(null,"",window.location.pathname+window.location.search);return window.location.href;}
     var payload = {
       r: st.region,
       p: st.prod,
@@ -2248,7 +2249,7 @@ function calcDepositBreakdown(){
     var leadLabel = curLang === "zh" ? "代表人 (本人)" : (curLang === "en" ? "Lead Applicant" : "대표자 (본인)");
     breakdown.push({
       who: leadLabel,
-      items: rCats.map(function(c){ return cat[c] + "(₩" + DUR[c].deposit.toLocaleString() + ")"; }).join(" + "),
+      items: rCats.map(function(c){ return kbCat(c) + "(₩" + DUR[c].deposit.toLocaleString() + ")"; }).join(" + "),
       amount: rSub
     });
     total += rSub;
@@ -2262,7 +2263,7 @@ function calcDepositBreakdown(){
     var noneLabel = curLang === "zh" ? "未选择项目" : (curLang === "en" ? "No item selected" : "항목 미선택");
     breakdown.push({
       who: compLabel,
-      items: cCats.length ? cCats.map(function(c){ return cat[c] + "(₩" + DUR[c].deposit.toLocaleString() + ")"; }).join(" + ") : noneLabel,
+      items: cCats.length ? cCats.map(function(c){ return kbCat(c) + "(₩" + DUR[c].deposit.toLocaleString() + ")"; }).join(" + ") : noneLabel,
       amount: cSub
     });
     total += cSub;
@@ -2296,20 +2297,25 @@ $("heroBookBtn").onclick = function(){
   $("book").scrollIntoView({behavior:"smooth", block:"start"});
 };
 
+
+var kbNames=[["美妆全套体验", "Full beauty day"], ["化妆 + 摄影", "Makeup + Photography"], ["发型 + 化妆 + 摄影", "Hair + Makeup + Photography"], ["发型 + 化妆", "Hair + Makeup"], ["单项：摄影", "Photography"], ["单项：化妆", "Makeup"], ["单项：发型", "Hair styling"], ["单项：个人色彩", "Personal color"]],kbDescs=[["个人色彩 + 发型 + 化妆 + 摄影", "Personal color, hair, makeup and photography"], ["化妆与摄影的热门组合", "Popular makeup and photography combination"], ["发型、化妆与摄影一站式体验", "Hair, makeup and photography in one visit"], ["出行或拍摄前的发型与化妆", "Hair and makeup before an outing or shoot"], ["证件照、形象照、主题摄影", "ID, profile and concept photography"], ["根据到店目的定制妆容", "Makeup tailored to your occasion"], ["吹发与造型", "Blow-dry and styling"], ["诊断适合您的色彩", "Discover your flattering colors"]];
+function kbProd(p,f){var i=prods.indexOf(p),v=(f==="n"?kbNames:kbDescs)[i];return curLang==="ko"||!v?p[f]:v[curLang==="zh"?0:1];}
+function kbCat(c){var m={color:["个人色彩","Personal color"],hair:["发型","Hair"],makeup:["化妆","Makeup"],photo:["摄影","Photography"]};return curLang==="ko"||!m[c]?cat[c]:m[c][curLang==="zh"?0:1];}
+
 function renderPkgs(){
   var pk = $("pkgs");
   pk.innerHTML = "";
   var btnLabel = curLang === "zh" ? "选择此套餐预约" : (curLang === "en" ? "Book This Course" : "이 코스로 예약하기");
-  var depPrefix = curLang === "zh" ? "定金合计: " : (curLang === "en" ? "Deposit: " : "예약금: ");
+  var depPrefix = kbL("중개 수수료: ","服务费：","Service fee: ");
   prods.forEach(function(p, i){
     if(!p.pkg) return;
     var depSum = 0;
     p.cats.forEach(function(c){ depSum += DUR[c].deposit; });
     var d = document.createElement("div");
     d.className = "card" + (p.hot ? " pk" : "");
-    d.innerHTML = p.cats.map(function(c){ return '<span class="tag">' + cat[c] + '</span>'; }).join("") +
+    d.innerHTML = p.cats.map(function(c){ return '<span class="tag">' + kbCat(c) + '</span>'; }).join("") +
       (p.hot ? '<span class="tag green">HOT</span>' : "") +
-      '<h3>' + p.n + '</h3><ul><li>' + p.desc + '</li><li>' + fdur(totalMin(p.cats)) + '</li><li>' + depPrefix + '<b>₩' + depSum.toLocaleString() + '</b></li></ul>' +
+      '<h3>' + kbProd(p,'n') + '</h3><ul><li>' + kbProd(p,'desc') + '</li><li>' + fdur(totalMin(p.cats)) + '</li><li>' + depPrefix + '<b>₩' + Number(kbPolicy().fee||0).toLocaleString() + '</b></li></ul>' +
       '<button type="button" class="btn" data-p="' + i + '">' + btnLabel + '</button>';
     pk.appendChild(d);
   });
@@ -2372,10 +2378,10 @@ $("regs").onclick = function(e){
 function prodCard(p, i){
   var dep = 0;
   p.cats.forEach(function(c){ dep += DUR[c].deposit; });
-  var depTxt = curLang === "zh" ? ("1人定金: ₩" + dep.toLocaleString()) : (curLang === "en" ? ("Deposit/person: ₩" + dep.toLocaleString()) : ("1인 예약금: ₩" + dep.toLocaleString()));
+  var depTxt=kbL("중개 수수료 ₩","服务费 ₩","Service fee ₩")+Number(kbPolicy().fee||0).toLocaleString();
   return '<button type="button" class="sc' + (st.prod === i ? ' on' : '') + '" data-p="' + i + '">' +
-    p.cats.map(function(c){ return '<span class="tag">' + cat[c] + '</span>'; }).join("") +
-    '<b>' + p.n + '</b><small>' + p.desc + '</small>' +
+    p.cats.map(function(c){ return '<span class="tag">' + kbCat(c) + '</span>'; }).join("") +
+    '<b>' + kbProd(p,'n') + '</b><small>' + kbProd(p,'desc') + '</small>' +
     '<small style="color:var(--pri);font-weight:500">' + depTxt + '</small></button>';
 }
 
@@ -2407,7 +2413,7 @@ function drawCompanions(){
     ORDER.forEach(function(c){
       var checked = (comp.cats || []).indexOf(c) >= 0;
       h += '<label><input type="checkbox" class="comp-cat-chk" data-cidx="' + idx + '" data-cat="' + c + '"' + (checked ? ' checked' : '') + '>' +
-        cat[c] + ' (' + depWord + ' ₩' + DUR[c].deposit.toLocaleString() + ')</label>';
+        kbCat(c) + ' (' + depWord + ' ₩' + DUR[c].deposit.toLocaleString() + ')</label>';
     });
     h += '</div></div>';
   });
@@ -2540,7 +2546,7 @@ function drawStoreSteps(){
 
     h += '<div class="store-cat-block" data-cat="' + c + '" style="margin-bottom:18px">';
     h += '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">';
-    h += '<h3 class="sec" style="margin:0">' + nums[k] + ' ' + cat[c] + ' <small style="font-weight:400;color:var(--muted)">· ' + depLabel + ' ₩' + DUR[c].deposit.toLocaleString() + '</small></h3>';
+    h += '<h3 class="sec" style="margin:0">' + nums[k] + ' ' + kbCat(c) + ' <small style="font-weight:400;color:var(--muted)">· ' + depLabel + ' ₩' + DUR[c].deposit.toLocaleString() + '</small></h3>';
     h += '<button type="button" class="mini" data-viewcat="' + c + '">' + detailBtnTxt + '</button>';
     h += '</div>';
 
@@ -2555,7 +2561,7 @@ function drawStoreSteps(){
     });
     h += '</div>';
     var curCustom = st.customStores[c] || "";
-    h += '<div class="custom-store-box"><label>' + customLabel + ' (' + cat[c] + ')<input type="text" class="custom-store-input" data-c="' + c + '" value="' + curCustom.replace(/"/g, "&quot;") + '" placeholder="' + customPh + '"></label></div>';
+    h += '<div class="custom-store-box"><label>' + customLabel + ' (' + kbCat(c) + ')<input type="text" class="custom-store-input" data-c="' + c + '" value="' + curCustom.replace(/"/g, "&quot;") + '" placeholder="' + customPh + '"></label></div>';
     h += '</div>';
   });
   $("storeSteps").innerHTML = h;
@@ -2603,7 +2609,7 @@ function drawTT(){
 
   var h = '<div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px">';
   h += '<div style="margin-bottom:10px"><b>' + lblDate + '</b> ' + fd(st.date) + ' · <b>' + lblPpl + '</b> ' + ($("ppl").value || "1") + pplUnit + '</div>';
-  h += '<label style="margin-bottom:10px">' + lblFirst + ' [' + cat[firstCat] + ' · ' + sname(firstCat) + ']<span class="req">*</span>' +
+  h += '<label style="margin-bottom:10px">' + lblFirst + ' [' + kbCat(firstCat) + ' · ' + sname(firstCat) + ']<span class="req">*</span>' +
     '<select id="firstTimeSel">' + opts + '</select></label>';
 
   if(cs.length > 1){
@@ -2627,9 +2633,9 @@ $("tt").onchange = function(e){
 };
 
 function renderDepositSummary(){
-  var dep = calcDepositBreakdown();
+  var dep = kbQuote();
   var h = '';
-  dep.breakdown.forEach(function(row){
+  (dep.breakdown||[]).forEach(function(row){
     h += '<div><span><b>' + esc(row.who) + '</b><br><small style="color:var(--muted)">' + esc(row.items) + '</small></span>' +
       '<span style="font-weight:600;white-space:nowrap">₩' + row.amount.toLocaleString() + '</span></div>';
   });
@@ -2641,11 +2647,11 @@ function renderDepositSummary(){
 function sumHtml(){
   var cs = allRequiredCats();
   var v = function(id){ return $(id) && $(id).value ? $(id).value.trim() : ""; };
-  var prodName = (st.prod >= 0 && prods[st.prod]) ? prods[st.prod].n : (curLang === "zh" ? "未选择" : (curLang === "en" ? "Not selected" : "미선택"));
+  var prodName = (st.prod >= 0 && prods[st.prod]) ? kbProd(prods[st.prod],"n") : (curLang === "zh" ? "未选择" : (curLang === "en" ? "Not selected" : "미선택"));
   var regText = st.region === "all"
     ? (curLang === "zh" ? "不限商圈 (运营推荐)" : (curLang === "en" ? "Any Area" : "지역 무관 (운영팀 추천)"))
     : (st.region ? (curLang === "zh" ? ("首尔 · " + st.region) : (curLang === "en" ? ("Seoul · " + st.region) : ("서울 " + st.region))) : "미선택");
-  var dep = calcDepositBreakdown();
+  var dep = kbQuote();
   var timeTxt = st.firstTime === "any"
     ? (curLang === "zh" ? "时间不限" : (curLang === "en" ? "Flexible" : "시간 무관 (운영팀 조율)"))
     : ((curLang === "zh" ? "韩国时间 " : (curLang === "en" ? "KST " : "한국 시간 ")) + st.firstTime);
@@ -2658,7 +2664,7 @@ function sumHtml(){
   var lblLead = curLang === "zh" ? "代表人套餐" : (curLang === "en" ? "Lead Course" : "대표자 선택");
   var lblContact = curLang === "zh" ? "代表人 / 微信号" : (curLang === "en" ? "Lead / WeChat ID" : "대표자 / 위챗 ID");
   var lblMemo = curLang === "zh" ? "风格与备注" : (curLang === "en" ? "Notes" : "스타일 및 메모");
-  var lblTot = curLang === "zh" ? "项目比例定金合计" : (curLang === "en" ? "Proportional Deposit Total" : "항목 비례 예약금 합계");
+  var lblTot = curLang === "zh" ? "预付款合计" : (curLang === "en" ? "Advance payment total" : "선결제 합계");
 
   var h = '<div><span>' + lblStatus + '</span><span style="color:var(--warn-t);font-weight:700">' + valStatus + '</span></div>' +
     '<div><span>' + lblArea + '</span><span>' + regText + '</span></div>' +
@@ -2667,13 +2673,13 @@ function sumHtml(){
     '<div><span>' + lblLead + '</span><span>' + prodName + '</span></div>';
 
   st.companions.forEach(function(comp, idx){
-    var cNames = (comp.cats || []).map(function(c){ return cat[c]; }).join(" + ") || "-";
+    var cNames = (comp.cats || []).map(function(c){ return kbCat(c); }).join(" + ") || "-";
     var cLbl = curLang === "zh" ? ("同行人 " + (idx + 1)) : (curLang === "en" ? ("Companion " + (idx + 1)) : ("동행자 " + (idx + 1)));
     h += '<div><span>' + cLbl + '</span><span>' + cNames + '</span></div>';
   });
 
   cs.forEach(function(c){
-    var sLbl = curLang === "zh" ? ("期望门店 (" + cat[c] + ")") : (curLang === "en" ? ("Studio (" + cat[c] + ")") : ("희망 매장 (" + cat[c] + ")"));
+    var sLbl = curLang === "zh" ? ("期望门店 (" + kbCat(c) + ")") : (curLang === "en" ? ("Studio (" + kbCat(c) + ")") : ("희망 매장 (" + kbCat(c) + ")"));
     h += '<div><span>' + sLbl + '</span><span style="text-align:right;max-width:62%">' + storeWithAddr(c) + '</span></div>';
   });
 
@@ -2688,7 +2694,7 @@ function sumHtml(){
 function buildCopyText(){
   var cs = allRequiredCats();
   var v = function(id){ return $(id) && $(id).value ? $(id).value.trim() : ""; };
-  var dep = calcDepositBreakdown();
+  var dep = kbQuote();
   var lines = [
     "[K-Beauty 뷰티데이 · 예약 신청서]",
     "상태: ⏳ 빈자리 확인 대기 중 (최종 확정 전)",
@@ -2700,15 +2706,13 @@ function buildCopyText(){
     "첫 시작 시간: " + (st.firstTime === "any" ? "시간 무관 (운영팀 조율)" : "한국 시간 " + st.firstTime + " 전후"),
     "항목별 예약금 내역:"
   ];
-  dep.breakdown.forEach(function(b){
-    lines.push("  · " + b.who + ": " + b.items + " → 예약금 ₩" + b.amount.toLocaleString());
-  });
+  lines.push(kbQuoteText(dep));
   lines.push("희망 매장:");
   cs.forEach(function(c){
-    lines.push("  · " + cat[c] + ": " + storeWithAddr(c));
+    lines.push("  · " + kbCat(c) + ": " + storeWithAddr(c));
   });
   if(v("memo")) lines.push("스타일 및 메모: " + v("memo"));
-  lines.push("예약금 합계: ₩" + dep.total.toLocaleString() + " (빈자리 확인 후 납부, 잔금 현장 결제)");
+  lines.push("선결제 합계: ₩" + dep.total.toLocaleString() + " (시술비 현장 결제)");
   return lines.join("\n");
 }
 
@@ -2786,17 +2790,30 @@ document.querySelectorAll("button[data-go]").forEach(function(b){
   };
 });
 
-$("submitReqBtn").onclick = function(){
-  if(!check(6)) return;
-  var codeStr = st.shareCode || ("KB-" + today.replace(/-/g,"").slice(2) + "-" + Math.floor(1000 + Math.random() * 9000));
-  st.shareCode = codeStr;
-  kbSelectRoom(codeStr);
-  $("code").textContent = codeStr;
-  $("doneWechat").textContent = $("wechat").value.trim();
-  encodeStateToHash();
-  $("doneSum").innerHTML = sumHtml();
-  show(7);
-  if(typeof window.sendBookingToSheet === "function") window.sendBookingToSheet(codeStr);
+var kbSubmitting=false;
+var kbResumeKey="kb_v11_active";
+function kbSaveActive(v){localStorage.setItem(kbResumeKey,JSON.stringify(v));}
+function kbActive(){return kbRead(kbResumeKey,null);}
+function kbRestoreDone(b){
+ st.shareCode=b.code; kbSelectRoom(b.code); $("code").textContent=b.code; $("doneWechat").textContent=b.wechat||"";
+ var box=$("doneSum"); box.replaceChildren();
+ [[kbL("예약번호","预约编号","Booking ID"),b.code],[kbL("방문일","到店日期","Visit date"),b.date],[kbL("한국시간 (KST)","韩国时间 (KST)","Korea time (KST)"),b.firstTime],[kbL("매장","门店","Studio"),b.stores],[kbL("고객","客户","Customer"),b.name]].forEach(function(pair){var row=document.createElement("div");pair.forEach(function(t){var el=document.createElement("span");el.textContent=t||"";row.append(el);});box.append(row);});
+ show(7,true);
+}
+function kbResume(){
+ var a=kbActive(); if(a&&a.fresh)return false;
+ if(!a){var old=kbRead("kb_fallback_bookings",[]).find(function(b){return b.code&&localStorage.getItem("kb_token_"+b.code);});if(old){a={code:old.code,booking:old,done:true};kbSaveActive(a);}}
+ if(!a||!a.booking)return false;
+ if(a.done){kbRestoreDone(a.booking);return true;}
+ st.shareCode=a.code; kbRestoreDone(a.booking);
+ var box=$("kbPaymentBox");box.textContent=kbL("접수 결과 확인 중. 새 예약을 제출하지 마세요.","正在确认提交结果，请勿重复预约。","Checking submission. Do not submit again.");
+ kbPost(Object.assign({},a.booking,{token:kbToken(a.code)})).then(function(r){a.done=true;kbSaveActive(a);saveLocalBookingFallback(a.booking);kbRestoreDone(a.booking);}).catch(function(e){box.textContent=e.message;kbButton(box,kbL("동일 예약 재시도","重试同一预约","Retry same booking"),kbResume);});return true;
+}
+$("submitReqBtn").onclick = async function(){
+ if(!kbPolicy().enabled){alert(kbL("예약 접수가 중지되었습니다.","预约暂停。","Bookings are closed."));return;} if(!check(6))return;if(!$("agree").checked){alert(kbL("약관에 동의해 주세요.","请同意条款。","Please accept the terms."));return;}
+ var btn=this; if(kbSubmitting)return; kbSubmitting=true; btn.disabled=true;
+ var active=kbActive(); if(active&&!active.fresh){kbSubmitting=false;btn.disabled=false;kbResume();return;} var codeStr=st.shareCode||("KB-"+crypto.randomUUID()); st.shareCode=codeStr;
+ try{await window.sendBookingToSheet(codeStr);kbRestoreDone(kbActive().booking);}catch(e){alert(e.message);}finally{kbSubmitting=false;btn.disabled=false;}
 };
 
 $("topShareBtn").onclick = function(){
@@ -2806,6 +2823,7 @@ $("copyBtn").onclick = function(){
   copyTextFallback(buildCopyText(), $("copyBtn"), tStr("copyBtn"), "✓ Copied");
 };
 $("addBookingBtn").onclick = function(){
+  var a=kbActive(); if(a&&!a.done&&!a.fresh){alert(kbL("기존 신청 결과를 먼저 확인하세요.","请先确认原预约结果。","Check the previous submission first."));return;} kbSaveActive({fresh:true});
   st.prod = -1;
   st.companions = [];
   if($("ppl")) $("ppl").value = "1";
@@ -2876,7 +2894,7 @@ function renderStoreDetailPage(){
     h += '<div class="store-detail-card">' +
       '<div class="sd-top">' +
         '<div>' +
-          '<span class="tag">' + cat[s.c] + '</span>' +
+          '<span class="tag">' + kbCat(s.c) + '</span>' +
           '<span class="tag blue">' + areaPrefix + s.area + '</span>' +
           s.styleTag.map(function(t){ return '<span class="tag green">' + t + '</span>'; }).join("") +
           '<h3 style="margin:6px 0 2px;font-size:19px">' + esc(s.n) + siteBadgeHtml(s) + '</h3>' + siteIntroHtml(s, true) +
@@ -2987,7 +3005,7 @@ function initReviewSelects(){
   var opts = '<option value="뷰티데이 풀코스">뷰티데이 풀코스</option>' +
     '<option value="메이크업 + 사진 촬영">메이크업 + 사진 촬영</option>';
   stores.forEach(function(s){
-    opts += '<option value="' + esc(s.n) + '">' + esc(s.n) + ' (' + cat[s.c] + ')</option>';
+    opts += '<option value="' + esc(s.n) + '">' + esc(s.n) + ' (' + kbCat(s.c) + ')</option>';
   });
   sel.innerHTML = opts;
   if(curSel) sel.value = curSel;
@@ -3361,7 +3379,7 @@ function ctxText(){
     "첫 시작 시간: " + (st.firstTime === "any" ? "시간 무관" : (st.firstTime || "미선택"))
   ];
   cs.forEach(function(c){
-    lines.push("- " + cat[c] + ": " + storeWithAddr(c));
+    lines.push("- " + kbCat(c) + ": " + storeWithAddr(c));
   });
   return lines.join("\n");
 }
@@ -3372,7 +3390,7 @@ function relayText(s){
 function contactHtml(i){
   var s = stores[i], ct = STORE_CONTACT[s.n] || {};
   var wx = ct.wx || ("sample_mgr_" + String(i + 1).padStart(2, "0"));
-  return '<div class="uc pri"><h4>' + esc(s.n) + ' <small style="font-weight:400;color:var(--muted)">· ' + cat[s.c] + ' · ' + esc(s.addr) + '</small></h4>' +
+  return '<div class="uc pri"><h4>' + esc(s.n) + ' <small style="font-weight:400;color:var(--muted)">· ' + kbCat(s.c) + ' · ' + esc(s.addr) + '</small></h4>' +
     '<div class="ct"><div class="qrph">확인 후<br>안내 제공</div><div class="ct-info"><div class="zh">담당 연락처 샘플 코드</div>' +
     '<div class="idrow"><code>' + esc(wx) + '</code><span class="samp">샘플</span>' +
     '<button type="button" class="mini" data-act="copyv" data-v="' + esc(wx) + '">복사</button></div>' +
@@ -3405,7 +3423,7 @@ function renderHp(){
       var allLbl = curLang === "zh" ? "全部/未指定" : (curLang === "en" ? "All/General" : "전체/미지정");
       h += '<div class="opt-row"><label>' + tgtLbl + ' <select id="hpCat">';
       cs.forEach(function(c){
-        h += '<option value="' + c + '"' + (hp.cat === c ? " selected" : "") + '>' + cat[c] + ' · ' + esc(sname(c)) + '</option>';
+        h += '<option value="' + c + '"' + (hp.cat === c ? " selected" : "") + '>' + kbCat(c) + ' · ' + esc(sname(c)) + '</option>';
       });
       h += '<option value=""' + (hp.cat === "" ? " selected" : "") + '>' + allLbl + '</option></select></label></div>';
     }
@@ -3483,7 +3501,7 @@ function renderHp(){
       var i = st.chosen[c], custom = (st.customStores[c] || "").trim();
       if(i !== undefined && i >= 0 && stores[i]){ h += contactHtml(i); shown++; }
       else if(custom){
-        h += '<div class="uc pri"><h4>' + esc(custom) + ' <small style="font-weight:400;color:var(--muted)">· ' + cat[c] + ' (직접 입력)</small></h4><div class="zh">직접 입력한 매장은 운영팀이 빈자리와 연락 안내를 진행합니다.</div></div>';
+        h += '<div class="uc pri"><h4>' + esc(custom) + ' <small style="font-weight:400;color:var(--muted)">· ' + kbCat(c) + ' (직접 입력)</small></h4><div class="zh">직접 입력한 매장은 운영팀이 빈자리와 연락 안내를 진행합니다.</div></div>';
         shown++;
       }
     });
@@ -3739,6 +3757,7 @@ function postChatMessage(msgObj, done){
   if(!KB_SHEET_URL || KB_SHEET_URL.indexOf("http") !== 0){ done("failed", "KB_SHEET_URL 없음"); return; }
   var wc = $("wechat") ? $("wechat").value.trim() : "";
   var payload = {
+    token: kbToken(msgObj.roomId),
     action: "chatSend",
     msgId: msgObj.id,
     roomId: msgObj.roomId,
@@ -3795,7 +3814,7 @@ function fetchChatHistory(){
   retryFailedChat(roomId);
   if(chatFetchBusy) return;
   chatFetchBusy = true;
-  fetch(KB_SHEET_URL + "?action=chat&roomId=" + encodeURIComponent(roomId))
+  fetch(KB_SHEET_URL + "?action=chat&roomId=" + encodeURIComponent(roomId) + "&token=" + encodeURIComponent(kbToken(roomId)))
     .then(function(r){ return r.json(); })
     .then(function(res){
       chatFetchBusy = false;
@@ -3921,7 +3940,7 @@ window.sendBookingToSheet = function(codeStr){
     var el = document.getElementById(id);
     return el && el.value ? el.value.trim() : "";
   };
-  var dep = calcDepositBreakdown();
+  var dep = kbQuote();
   var repCourse = (st.prod >= 0 && prods[st.prod]) ? prods[st.prod].n : "";
   var compList = st.companions.map(function(comp, idx){
     return "동행자" + (idx + 1) + ":" + (comp.cats || []).map(function(c){ return cat[c]; }).join("+");
@@ -3929,7 +3948,7 @@ window.sendBookingToSheet = function(codeStr){
   var storeList = cs.map(function(c){ return cat[c] + ":" + storeWithAddr(c); }).join(" | ");
   var courseLabel = repCourse || cs.map(function(c){ return cat[c]; }).join(" + ");
 
-  recordCourseCompletionCheck(codeStr, st.date, st.firstTime, courseLabel);
+  // completion requires confirmed booking
 
   var payload = {
     action: "create",
@@ -3946,8 +3965,10 @@ window.sendBookingToSheet = function(codeStr){
     memo: v("memo"),
     depositTotal: dep.total
   };
-  saveLocalBookingFallback(payload);
-  kbRenderRooms();
+  payload.token=kbToken(codeStr); payload.version=kbPolicy().version; payload.agreed=true;
+  var saved=Object.assign({},payload);delete saved.token;kbSaveActive({code:codeStr,booking:saved,done:false});
+  return kbPost(payload).then(function(res){kbSaveActive({code:codeStr,booking:saved,done:true});saveLocalBookingFallback(saved);kbRenderRooms();return res;});
+  /* obsolete */
 
   if(!KB_SHEET_URL || KB_SHEET_URL.indexOf("http") !== 0) return;
   fetch(KB_SHEET_URL, {
@@ -4035,7 +4056,7 @@ document.getElementById("kbInqSendBtn").onclick = function(){
   var inqText = document.getElementById("kbInqMsg").value.trim();
   if(!inqText){ alert("문의 내용을 입력해 주세요."); return; }
   var item = {
-    id: "INQ-" + String(Date.now()).slice(-6),
+    id: "INQ-" + crypto.randomUUID(),
     createdAt: kstStamp(),
     name: nm || "방문 고객",
     contact: document.getElementById("kbInqContact").value.trim() || "신청폼 다이렉트 문의",
@@ -4046,7 +4067,7 @@ document.getElementById("kbInqSendBtn").onclick = function(){
     replyMemo: "",
     roomId: getChatRoomId()
   };
-  item.synced = false;
+  item.roomId = item.id; item.token = kbToken(item.id); kbSelectRoom(item.id); item.synced = false;
   try {
     var arr = JSON.parse(localStorage.getItem("kb_direct_inquiries") || "[]");
     arr.unshift(item);
@@ -4143,7 +4164,7 @@ function siteApply(res){
     }
   }
   if(res && res.qr && typeof res.qr === "object"){ SITE.qr = res.qr; changed = true; }
-  if(changed) siteRefreshAll();
+  if(changed){siteRefreshAll();if(st.step===7)kbStatus();}
 }
 function siteFetch(){
   if(!KB_SHEET_URL || KB_SHEET_URL.indexOf("http") !== 0) return;
@@ -4276,7 +4297,7 @@ function renderChosenStoreQr(){
       var i = st.chosen[c];
       if(i === undefined || i < 0 || !stores[i]) return;
       var q = siteQrOf(stores[i]);
-      if(q) h += '<div class="qr-card"><strong>' + esc(cat[c]) + ' · ' + esc(stores[i].n) + '</strong>' +
+      if(q) h += '<div class="qr-card"><strong>' + esc(kbCat(c)) + ' · ' + esc(stores[i].n) + '</strong>' +
         '<div class="qr" style="border:0"><img src="' + q.img + '" alt="QR" style="max-width:100%;max-height:130px;display:block;background:#fff"></div>' +
         (q.memo ? '<small style="color:var(--muted)">' + esc(q.memo) + '</small>' : '') + '</div>';
     });
@@ -4291,15 +4312,36 @@ function siteRefreshAll(){
   if(st.step === 4 && typeof drawStoreSteps === "function") drawStoreSteps();
   renderFaqFromSite();
   applyOpsQr();
-  renderChosenStoreQr();
+  kbRefreshPolicy();
   if($("hp") && $("hp").style.display === "flex") renderHp();
 }
 
 /* 완료 화면(7단계)이 열릴 때 선택 매장 QR 표시 */
 var _origShow = show;
-show = function(n, quiet){ _origShow(n, quiet); if(n === 7) renderChosenStoreQr(); };
+show = function(n, quiet){ _origShow(n, quiet); if(n === 7) kbStatus(); };
 
+
+function kbToken(room){var k="kb_token_"+room,v=localStorage.getItem(k);if(!v){v=Array.from(crypto.getRandomValues(new Uint8Array(32)),function(x){return x.toString(16).padStart(2,"0");}).join("");localStorage.setItem(k,v);}return v;}
+function kbPost(b){return fetch(KB_SHEET_URL,{method:"POST",body:JSON.stringify(b)}).then(r=>r.json()).then(r=>{if(!r.ok)throw Error(r.error||"Server error");return r;});}
+function kbPolicy(){var p=((SITE && SITE.content)||{}).bookingPolicy;return p&&p.version?p:{"version": "sample-v1", "fee": 10000, "enabled": true, "testMode": true, "ko": "테스트 전용 약관입니다. 실제 송금하지 마세요. 취소 및 일정 변경은 운영자에게 문의하세요.", "zh": "仅供测试。请勿实际付款。取消或改期请联系运营方。", "en": "Test only. Do not send real payments. Contact the operator to cancel or reschedule.", "noticeKo": "테스트 예약 · 실제 결제 금지", "noticeZh": "测试预约 · 请勿实际付款", "noticeEn": "Test booking · No real payments", "rules": {}};}
+function kbRule(p,n){return (p.rules||{})[n]||{"deposit": 0, "ko": "플랫폼 공통 약관 적용", "zh": "适用平台通用条款", "en": "Platform common terms apply"};}
+function kbL(k,z,e){return curLang==="zh"?z:curLang==="en"?e:k;}
+function kbQuote(){var p=kbPolicy(),n=Number($("ppl").value||1),d=0,f=Number(p.fee||0),credit=0;allRequiredCats().forEach(function(c){var r=kbRule(p,storeWithAddr(c).split(" — ")[0]);if(r){var x=Number(r.deposit||0)*n;d+=x;f+=Number(r.fee||0);if(r.deduct!==false)credit+=x;}});return {fee:f,deposit:d,total:f+d,credit:credit};}
+function kbQuoteText(q){q=q||kbQuote();return kbL("중개 수수료","服务费","Service fee")+" ₩"+q.fee+" · "+kbL("매장 보증금","门店保证金","Store deposit")+" ₩"+q.deposit+" · "+kbL("합계","合计","Total")+" ₩"+q.total;}
+function kbRefreshPolicy(){var p=kbPolicy(),box=$("kbPolicyBox");if(!box)return;var txt=kbL(p.ko,p.zh,p.en||p.ko);var rules=allRequiredCats().map(function(c){var name=storeWithAddr(c).split(" — ")[0],r=kbRule(p,name);return name+": "+kbL(r.ko,r.zh,r.en||r.ko);});var next=[p.version,txt,kbL(p.noticeKo,p.noticeZh,p.noticeEn||p.noticeKo),rules.join("\n"),kbL("한국시간 (KST)","韩国时间（KST）","Korea time (KST)"),kbQuoteText()].filter(Boolean).join("\n\n");if(box.textContent!==next){box.textContent=next;$("agree").checked=false;}box.style.whiteSpace="pre-wrap";$("depositSum").textContent=kbQuoteText();$("submitReqBtn").disabled=!!kbSubmitting;}
+var kbOldDep=renderDepositSummary;renderDepositSummary=function(){kbRefreshPolicy();};
+function kbStatus(){var room=st.shareCode||getChatRoomId(),box=$("kbPaymentBox");if(!box||!room)return;function line(t){var el=document.createElement("p");el.textContent=t;box.append(el);return el;}function draw(b,error){box.replaceChildren();var test=b?b.testMode!==false:true;line(error||kbL("예약 신청 진행 중","预约处理中","Booking in progress"));if(b){line(({"입금 확인 대기":kbL("결제 대기","等待付款","Awaiting payment"),"빈자리 확인 대기 중":kbL("예약 신청 진행 중","预约处理中","Booking in progress"),"예약 확정":kbL("예약 확정","预约已确认","Confirmed"),"취소":kbL("취소","已取消","Cancelled")})[b.status]||b.status);if(b.quote){line(kbQuoteText(b.quote));var total=$("doneSum").querySelector(".tot span:last-child");if(total)total.textContent="₩"+b.quote.total.toLocaleString();}if(b.refund)line(b.refund);}if(test)line(kbL("테스트 전용 · 실제 송금 금지","仅供测试，请勿付款","Test only · Do not pay"));var grid=document.createElement("div");grid.className="qr-dual";box.append(grid);["wechatPay","alipay"].forEach(function(k){var card=document.createElement("div");card.className="qr-card";grid.append(card);var title=document.createElement("strong");title.textContent=k==="wechatPay"?"WeChat Pay":"Alipay";card.append(title);var q=((SITE&&SITE.qr)||{})[k];if(b&&b.status==="입금 확인 대기"&&!test&&q&&q.img&&/^data:image\/(png|jpeg|webp);base64,/.test(q.img)){var im=document.createElement("img");im.src=q.img;im.alt=title.textContent;im.style.maxWidth="180px";card.append(im);}else{var t=document.createElement("p");t.textContent=test?kbL("모의 결제 QR 영역","模拟付款二维码","Test QR area"):kbL("결제 QR 준비 중 또는 결제 종료","二维码待配置或付款已结束","QR pending or payment closed");card.append(t);}});if(b&&b.status==="입금 확인 대기")kbButton(box,test?kbL("모의 결제 제출","提交模拟付款","Submit test payment"):kbL("결제 거래번호 제출","提交付款单号","Submit payment reference"),function(){kbRequest(room,"paymentProof",test);});if(b&&b.status!=="취소"){kbButton(box,kbL("취소 요청","申请取消","Request cancellation"),function(){kbRequest(room,"cancelRequest");});kbButton(box,kbL("일정 변경 요청","申请改期","Request reschedule"),function(){kbRequest(room,"changeRequest");});}}
+fetch(KB_SHEET_URL+"?action=bookingStatus&roomId="+encodeURIComponent(room)+"&token="+kbToken(room)).then(r=>r.json()).then(function(r){if(!r.ok||!r.booking)throw Error(r.error||"Booking not found");if(st.shareCode===room||!st.shareCode)draw(r.booking);}).catch(function(e){draw(null,kbL("예약 조회 실패: ","预约查询失败：","Booking lookup failed: ")+e.message);});}
+function kbButton(box,label,fn){var b=document.createElement("button");b.type="button";b.className="btn ghost";b.textContent=label;b.onclick=fn;box.append(b);}
+function kbRequest(room,action,test){var v=action==="paymentProof"&&test?"TEST-"+Date.now():prompt(action==="paymentProof"?"거래번호 / 付款单号":"취소 사유 / 取消原因");if(!v)return;kbPost({action:action,code:room,token:kbToken(room),reference:v}).then(()=>{alert("접수 완료 / 已提交");kbStatus();}).catch(e=>alert(e.message));}
+var kbOldRooms=kbRenderRooms;kbRenderRooms=function(){kbOldRooms();var box=$("kbSavedBooking"),room=getChatRoomId();if(!box)return;kbButton(box,"예약 상태 / 预约状态",function(){st.shareCode=room;show(7);kbStatus();});kbButton(box,"복구 코드 / 恢复码",function(){prompt("비밀 코드 / 请勿分享",room+":"+kbToken(room));});};
+var kbRecover=document.createElement("button");kbRecover.className="btn ghost";kbRecover.textContent="복구 / 恢复";kbRecover.onclick=function(){var v=prompt("복구 코드 / 恢复码");if(!v)return;var x=v.split(":");if(x.length!==2||! /^[a-f0-9]{64}$/.test(x[1]))return;localStorage.setItem("kb_token_"+x[0],x[1]);kbSelectRoom(x[0]);fetchChatHistory();};$("kbSavedRooms").after(kbRecover);
+setInterval(function(){if(st.step===7)kbStatus();},15000);
+
+
+Object.keys(I18N).forEach(function(l){var v={ko:["선결제 안내","중개 수수료와 필요한 매장 보증금을 확인하세요. 시술비는 매장에서 결제합니다.","약관과 결제 안내를 확인했으며 예약이 아직 확정되지 않았음을 이해합니다.","예약 신청서 제출"],zh:["预付款说明","请确认服务费及必要的门店保证金。服务费用到店支付。","我已阅读条款及付款说明，理解预约尚未确认。","提交预约申请"],en:["Advance payment","Review the service fee and any store deposit. Pay for services at the studio.","I accept the terms and understand the booking is not confirmed.","Submit booking"]}[l];if(v){["depTitle","depSub","agreeText","submitBtn"].forEach(function(k,i){I18N[l][k]=v[i];});}});
 siteLoadCached();
+applyLanguage(curLang);
 renderFaqFromSite();
 siteFetch();
 
@@ -4307,7 +4349,7 @@ siteFetch();
 initReviewSelects();
 var restored = decodeStateFromHash();
 if(st.shareCode) kbSelectRoom(st.shareCode); else kbSelectRoom(getChatRoomId());
-show(restored ? st.step : 1, true);
+if(!kbResume())show(restored ? st.step : 1, true);
 fetchRemoteBlocks();
 flushInquiries();
 checkCourseFinishAndPaymentPrompt();
